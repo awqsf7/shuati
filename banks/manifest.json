@@ -1,6 +1,16 @@
 {
-  "version": "2026-12-21-v1",
+  "version": "2026-12-21-v2",
   "banks": [
+    {
+      "id": "builtin-pathology-past-exams",
+      "slug": "pathology-past-exams",
+      "name": "病理学 · 历年真题选择题",
+      "description": "共 375 题 · 14 个章节",
+      "questionCount": 375,
+      "chapterCount": 14,
+      "imageCount": 0,
+      "path": "./banks/pathology-past-exams/questions.json"
+    },
     {
       "id": "builtin-pathology-lxy",
       "slug": "pathology-lxy",

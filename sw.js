@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quizspark-web-v2.0.0';
+const CACHE_NAME = 'quizspark-web-v2.1.0';
 const APP_SHELL = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const APP_SHELL = [
   './assets/apple-touch-icon.png',
   './assets/support_author_qr.jpg',
   './banks/manifest.json',
+  './banks/pathology-past-exams/questions.json',
   './banks/pathology-lxy/questions.json',
   './banks/pathology-dxy/questions.json',
   './banks/pathophysiology-fhq/questions.json',

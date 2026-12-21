@@ -8,7 +8,7 @@ window.QuizStorage = (() => {
   const BANKS_KEY = 'quiz_banks_v1';
   const PROGRESS_KEY = 'user_progress_v1';
   const BUILTIN_VERSION_KEY = 'builtin_banks_version';
-  const TARGET_BUILTIN_VERSION = '2026-12-21-v1';
+  const TARGET_BUILTIN_VERSION = '2026-12-21-v2';
 
   let dbPromise = null;
   const objectUrlCache = new Map();
@@ -192,10 +192,21 @@ window.QuizStorage = (() => {
     if (savedVersion !== TARGET_BUILTIN_VERSION) {
       try {
         const { version, banks } = await fetchBuiltinBanks();
-        await saveBanks(banks);
-        await saveProgress(defaultProgress());
+        const existing = await kvGet(BANKS_KEY);
+        // First time upgrading from the old starter template: wipe old banks & progress.
+        // Subsequent built-in bank additions (v1 -> v2+): preserve existing banks & progress and add new built-in banks.
+        if (!savedVersion || !Array.isArray(existing) || existing.length === 0) {
+          await saveBanks(banks);
+          await saveProgress(defaultProgress());
+          await kvSet(BUILTIN_VERSION_KEY, version);
+          return banks;
+        }
+        const existingIds = new Set(existing.map(b => b.id));
+        const newBuiltins = banks.filter(b => !existingIds.has(b.id));
+        const merged = [...newBuiltins, ...existing];
+        await saveBanks(merged);
         await kvSet(BUILTIN_VERSION_KEY, version);
-        return banks;
+        return merged;
       } catch (_) {
         const fallback = await kvGet(BANKS_KEY);
         if (Array.isArray(fallback) && fallback.length > 0) return fallback;
