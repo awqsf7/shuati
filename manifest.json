@@ -1,0 +1,26 @@
+{
+  "name": "轻题斩",
+  "short_name": "轻题斩",
+  "description": "离线刷题神器：按章刷题、背题模式、错题本、收藏、斩题、JSON/CSV/ZIP图文导入、自定义 AI 解析",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F9FC",
+  "theme_color": "#F7F9FC",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
