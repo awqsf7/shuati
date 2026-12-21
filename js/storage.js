@@ -7,6 +7,8 @@ window.QuizStorage = (() => {
 
   const BANKS_KEY = 'quiz_banks_v1';
   const PROGRESS_KEY = 'user_progress_v1';
+  const BUILTIN_VERSION_KEY = 'builtin_banks_version';
+  const TARGET_BUILTIN_VERSION = '2026-12-21-v1';
 
   let dbPromise = null;
   const objectUrlCache = new Map();
@@ -172,12 +174,37 @@ window.QuizStorage = (() => {
     };
   }
 
+  async function fetchBuiltinBanks() {
+    const res = await fetch('./banks/manifest.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('无法读取内置题库清单');
+    const manifest = await res.json();
+    const banks = [];
+    for (const item of manifest.banks || []) {
+      const bRes = await fetch(item.path, { cache: 'no-cache' });
+      if (!bRes.ok) throw new Error(`无法加载题库：${item.name}`);
+      banks.push(await bRes.json());
+    }
+    return { version: manifest.version || TARGET_BUILTIN_VERSION, banks };
+  }
+
   async function loadBanks() {
+    const savedVersion = await kvGet(BUILTIN_VERSION_KEY);
+    if (savedVersion !== TARGET_BUILTIN_VERSION) {
+      try {
+        const { version, banks } = await fetchBuiltinBanks();
+        await saveBanks(banks);
+        await saveProgress(defaultProgress());
+        await kvSet(BUILTIN_VERSION_KEY, version);
+        return banks;
+      } catch (_) {
+        const fallback = await kvGet(BANKS_KEY);
+        if (Array.isArray(fallback) && fallback.length > 0) return fallback;
+        return [];
+      }
+    }
     const saved = await kvGet(BANKS_KEY);
     if (!Array.isArray(saved)) {
-      const starter = [window.SampleBankProvider.createTemplateBank()];
-      await saveBanks(starter);
-      return starter;
+      return [];
     }
     return saved;
   }

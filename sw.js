@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quizspark-web-v1.0.0';
+const CACHE_NAME = 'quizspark-web-v2.0.0';
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,7 +17,14 @@ const APP_SHELL = [
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
-  './assets/support_author_qr.jpg'
+  './assets/support_author_qr.jpg',
+  './banks/manifest.json',
+  './banks/pathology-lxy/questions.json',
+  './banks/pathology-dxy/questions.json',
+  './banks/pathophysiology-fhq/questions.json',
+  './banks/microbiology/questions.json',
+  './banks/parasitology/questions.json',
+  './banks/hygiene/questions.json'
 ];
 
 self.addEventListener('install', (event) => {

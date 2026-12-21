@@ -1,0 +1,65 @@
+{
+  "version": "2026-12-21-v1",
+  "banks": [
+    {
+      "id": "builtin-pathology-lxy",
+      "slug": "pathology-lxy",
+      "name": "病理学-李欣月",
+      "description": "共 439 题 · 22 个章节 · 118 张图",
+      "questionCount": 439,
+      "chapterCount": 22,
+      "imageCount": 118,
+      "path": "./banks/pathology-lxy/questions.json"
+    },
+    {
+      "id": "builtin-pathology-dxy",
+      "slug": "pathology-dxy",
+      "name": "病理学-杜晓媛",
+      "description": "共 238 题 · 9 个章节",
+      "questionCount": 238,
+      "chapterCount": 9,
+      "imageCount": 0,
+      "path": "./banks/pathology-dxy/questions.json"
+    },
+    {
+      "id": "builtin-pathophysiology-fhq",
+      "slug": "pathophysiology-fhq",
+      "name": "病理生理学-冯会权",
+      "description": "共 827 题 · 14 个章节",
+      "questionCount": 827,
+      "chapterCount": 14,
+      "imageCount": 0,
+      "path": "./banks/pathophysiology-fhq/questions.json"
+    },
+    {
+      "id": "builtin-microbiology",
+      "slug": "microbiology",
+      "name": "医学微生物学 · 练习题1-3（题库）",
+      "description": "共 300 题 · 3 个章节",
+      "questionCount": 300,
+      "chapterCount": 3,
+      "imageCount": 0,
+      "path": "./banks/microbiology/questions.json"
+    },
+    {
+      "id": "builtin-parasitology",
+      "slug": "parasitology",
+      "name": "人体寄生虫学 · 选择题汇编（220题）",
+      "description": "共 220 题 · 1 个章节",
+      "questionCount": 220,
+      "chapterCount": 1,
+      "imageCount": 0,
+      "path": "./banks/parasitology/questions.json"
+    },
+    {
+      "id": "builtin-hygiene",
+      "slug": "hygiene",
+      "name": "卫生学概论-高亮",
+      "description": "共 230 题 · 5 个章节",
+      "questionCount": 230,
+      "chapterCount": 5,
+      "imageCount": 0,
+      "path": "./banks/hygiene/questions.json"
+    }
+  ]
+}

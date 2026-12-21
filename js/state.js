@@ -160,10 +160,8 @@ window.QuizStore = (() => {
   }
 
   async function init() {
-    const [banks, progress] = await Promise.all([
-      window.QuizStorage.loadBanks(),
-      window.QuizStorage.loadProgress()
-    ]);
+    const banks = await window.QuizStorage.loadBanks();
+    const progress = await window.QuizStorage.loadProgress();
     state.banks = banks;
     state.selectedBankId = banks[0]?.id || null;
     state.progress = progress;
