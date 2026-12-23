@@ -8,7 +8,7 @@ window.QuizStorage = (() => {
   const BANKS_KEY = 'quiz_banks_v1';
   const PROGRESS_KEY = 'user_progress_v1';
   const BUILTIN_VERSION_KEY = 'builtin_banks_version';
-  const TARGET_BUILTIN_VERSION = '2026-12-21-v2';
+  const TARGET_BUILTIN_VERSION = '2026-12-23-v3';
 
   let dbPromise = null;
   const objectUrlCache = new Map();

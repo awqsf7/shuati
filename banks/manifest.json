@@ -1,6 +1,16 @@
 {
-  "version": "2026-12-21-v2",
+  "version": "2026-12-23-v3",
   "banks": [
+    {
+      "id": "builtin-epidemiology",
+      "slug": "epidemiology",
+      "name": "流行病学阶段测试",
+      "description": "共 100 题 · 1 个章节",
+      "questionCount": 100,
+      "chapterCount": 1,
+      "imageCount": 0,
+      "path": "./banks/epidemiology/questions.json"
+    },
     {
       "id": "builtin-pathology-past-exams",
       "slug": "pathology-past-exams",
